@@ -37,33 +37,23 @@ with the corrected reply (`walk_item.py add`); after plan approval the script
 marks it as a deviation. A verification that stays red, or a fix the plan
 didn't foresee, goes to the user before anything is committed.
 
-### Commit gate
+### Commit and push gate
 
 ```markdown
 Verified ✓ <checks, one line> · Self-review ✓ <n>/<n> planned fixes, nothing unplanned
 Deviations: #5 reply updated — only if any
-Commit `fix: address PR review comments (round <N>)` (<n> files) — approve?
+Commit `fix: address PR review comments (round <N>)` (<n> files) and push `<branch>` — approve?
 ```
 
-On the yes, commit everything as one commit, then record it:
+On the yes, commit everything as one commit, record it, then push the branch:
 
 ```bash
 python scripts/round.py commit <workspace> <sha>
 ```
 
-### Push gate
-
-```markdown
-Committed `<sha7>`. Push `<branch>` to origin — approve?
-```
-
-On the yes, push the branch.
-
 ## Resume
 
-`round.py status` gives `plan` (review not approved), `fix` with
-`uncommitted_changes` (implementing or verifying when true, ready to commit when
-false) or `push`.
+`round.py status` names the phase; continue from it.
 
 **Done when**: `round.py status` shows `post`: the plan is approved, the round
 commit is recorded and on origin.

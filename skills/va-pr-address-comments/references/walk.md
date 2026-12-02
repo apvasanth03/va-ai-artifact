@@ -8,38 +8,25 @@ user's view and the walk's progress.
 
 ## Group
 
-Threads share a group when one root cause and one answer cover them (round
-after round, bots repeat one complaint across many files). Same file alone is
-not a reason. Write the group ids (`G1`, `G2`, …) into the queue's `Group`
-column, then propose in chat:
+Root cause, not file, defines a group: threads share one when one answer covers
+them (bots repeat one complaint across many files). Write the group ids (`G1`,
+`G2`, …) into the queue's `Group` column. A group is one card; its header lists
+the member threads. The user can split or merge threads on the card.
 
-```markdown
-## Groups · round <N> · full list: `rounds/<N>/comment_queue.md`
-
-| Group | Threads | Shared root cause |
-|---|---|---|
-| G1 | #1–9, #14 | <root cause> |
-
-Singles: #10 · #11 (after groups, by file)
-
-Approve, or move threads between groups.
-```
-
-Decisions wait for the cards. With no groups, say "No groups; walking <n>
-threads by file" and go straight to the walk. Walk order: groups first, then
-singles by file path, so neighbouring comments share fresh context.
+Walk order: groups first, then singles by file path, so neighbouring comments
+share fresh context.
 
 ## Card
 
 Before each card, read what the claim needs: the commented code, its callers,
 a sibling implementation, the project rule it cites, and for an outdated thread
-the current code. Then show:
+the current code. The card carries only what the user needs to decide; the
+evidence waits behind *expand*.
 
 ```markdown
 **3/9 · #5 · Minor · `type_field_handler.dart:61`** · coderabbitai · ⚠️
-**Comment:** <the claim, one sentence>
-**Analysis:** <holds | partly holds | doesn't hold> — <key evidence, one sentence>
-**Proposal:** fix | clarify | skip — <approach or reason, one sentence>
+**Issue:** <what is wrong, plain, one line> — holds | partly holds | doesn't hold
+**Proposal:** fix | clarify | skip — <the change, or the reason, one line>
 **Reply:** <exact text to post, 1–2 sentences>
 approve · edit · expand · or guide me
 ```
@@ -60,7 +47,9 @@ The user answers:
 - **edit** — they name the field and the change; apply it and record.
 - **expand** — show the full cleaned comment, the thread URL, the suggested
   change, the evidence snippets and the plan section you intend; then wait.
-- **guide me** — their direction for this comment; re-analyse and show the card again.
+- **guide me** — their direction for this comment; re-analyse and show only the
+  changed fields.
+- **split / merge** — re-group the rows and show the affected cards.
 
 ## Reply
 
@@ -87,12 +76,8 @@ EOF
 ```
 
 A group passes all its rows (`--rows 1-9,14`). A repeat `add` replaces the
-row's item, so a changed mind is one more `add`. Then show one line and the
-next card:
-
-```markdown
-✓ #5 fix · 4/9 next
-```
+row's item, so a changed mind is one more `add`. The script prints the
+progress; the next card follows.
 
 For a `fix`, write its section in `rounds/N/plan.md` right after recording,
 while the code is fresh, using `va-sdlc-template` (plan, simple layout, one section

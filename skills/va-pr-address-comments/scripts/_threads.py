@@ -1,7 +1,7 @@
 """Fetch, clean and select review threads. Pure functions apart from `fetch_threads`."""
 import re
 
-from _constants import MARKER_PREFIX, STRIP_DETAILS_SUMMARIES
+from _constants import MARKER_PREFIX, STRIP_DETAILS_SUMMARIES, STRIP_PROMPT_HEADINGS
 from _utils import gh_graphql
 
 THREADS_QUERY = """
@@ -76,9 +76,24 @@ def _strip_details(text: str) -> str:
         pos = i
 
 
+_PROMPT_BLOCK = re.compile(
+    r"^[ \t]*\*\*([^*\n]+?)\*\*[ \t]*\n+[ \t]*(`{3,}).*?\n.*?^[ \t]*\2[ \t]*$\n?",
+    re.M | re.S,
+)
+
+
+def _strip_prompt_blocks(text: str) -> str:
+    """Drop a bold heading from STRIP_PROMPT_HEADINGS with the fenced block after it."""
+    def drop(m: re.Match) -> str:
+        heading = m.group(1).lower()
+        return "" if any(h in heading for h in STRIP_PROMPT_HEADINGS) else m.group(0)
+    return _PROMPT_BLOCK.sub(drop, text)
+
+
 def clean_body(raw: str) -> str:
     text = _HTML_COMMENT.sub("", raw or "")
     text = _strip_details(text)
+    text = _strip_prompt_blocks(text)
     text = _DROP_TAGS.sub("", text)
     text = re.sub(r"[ \t]+\n", "\n", text)
     text = re.sub(r"\n{3,}", "\n\n", text)

@@ -27,8 +27,7 @@ done.
       DoD. Grill only what the ticket leaves open, and propose any ticket
       change per the approval principle. Step 2 writes nothing and needs no
       approval: the plan's Requirement section is a link to the ticket file,
-      `Scope` is written with the rest of the plan, and the first approval is
-      the plan.
+      and `Scope` is written with the rest of the plan.
     - HLD: design that spans tickets is proposed as an `hld.md` update; design
       only this ticket needs goes in the plan's `Why this shape`.
     - A `fix` ticket is a bug fix in `va-task-exec`'s terms.

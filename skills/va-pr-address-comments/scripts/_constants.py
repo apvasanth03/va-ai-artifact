@@ -90,3 +90,9 @@ STRIP_DETAILS_SUMMARIES = (
     "learnings added",
     "learnings used",
 )
+
+# A bold heading line plus the fenced block right after it, dropped whole
+# (case-insensitive, substring). The block restates the comment as an agent prompt.
+STRIP_PROMPT_HEADINGS = (
+    "prompt to fix issue",
+)

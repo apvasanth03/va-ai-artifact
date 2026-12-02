@@ -15,9 +15,12 @@ then stop. The how belongs to the design stage, in a fresh session.
     terms, what users see today and what the epic changes.
 
 - **Grill**
-  - Run the `grilling` skill on the epic detail until the problem,
-    deliverables, acceptance criteria (ACs), out of scope and behaviour
-    decisions are unambiguous. Technical questions wait for design.
+  - Run the `grilling` skill on the epic detail, asking only about the
+    requirement: the outcome for the user, rules, edge cases, what is in and
+    out of scope, and why. Leave how the work is built to the design stage,
+    even where the epic detail describes it.
+  - Done when the problem, deliverables, acceptance criteria (ACs), out of
+    scope and behaviour decisions are unambiguous.
 
 - **Story**
   - Write `story.md` using the `va-sdlc-template` skill (story), with these
@@ -26,8 +29,8 @@ then stop. The how belongs to the design stage, in a fresh session.
       splits it into tickets.
     - Add a `Decisions` section after `Out of Scope`: each behaviour or domain
       choice, with its reason.
-  - Done when every deliverable has an AC and every open question is resolved.
-    **Approval required.**
+  - Done when every deliverable has an AC, every open question is resolved,
+    and a non-technical reader can follow every line. **Approval required.**
 
 - **Wrap up**
   - Set `kickoff` `done`, and add a line to `progress.md` only if kickoff left

@@ -29,16 +29,8 @@ no new approval.
 
 ## Round summary
 
-```markdown
-**Round <N> done** · PR #<n> · `<sha7>`
-fix <n> · skip <n> · clarify <n> · posted <n>/<n>
-Waiting on reviewer: <n> (incl. <n> clarify) — next round picks up their replies
-```
+On success, one line: `Posted <n>/<n> · waiting on reviewer <n>`. When `posted`
+is below the total, the line reads **Round <N> incomplete** and lists the failed
+threads. Reply URLs stay in `final_replies.json`; share them on request.
 
-- No `fix`: no `<sha7>`.
-- `posted` below the total: the header reads **Round <N> incomplete** and lists
-  the failed threads.
-
-Reply URLs stay in `final_replies.json`; share them on request.
-
-**Done when**: `round.py status` shows `done`, and the summary is shown.
+**Done when**: `round.py status` shows `done`, and the summary line is shown.

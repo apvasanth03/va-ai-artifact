@@ -1,7 +1,6 @@
 ---
 name: va-task-exec
 description: Plan and implement a single-session task end-to-end.
-disable-model-invocation: true
 ---
 
 Take a task from ambiguity to verified delivery in one session, spending tokens
@@ -37,6 +36,12 @@ Ask the user if the workspace or task is missing.
    workspace, otherwise write it to `hld.md`. If not, draft it using the
    `va-sdlc-template` skill (HLD), with its Context linking to the plan's
    Requirement. **Approval required.**
+   When the HLD is skipped, agree the high-level approach before the plan's
+   steps: decide what the skills, `AGENTS.md`, the code and the context
+   settle, and grill the user only on the rest (what they leave open, or
+   where they conflict). Write the choices that had a real alternative, each
+   with its reason, into the plan's `Why this shape`. **Approval required**
+   on it.
 4. **Plan**: Run the `va-sdlc-template` skill (plan) to pick the layout and
    complete the plan around the Requirement, with the
    [plan override](#plan-override); for the complex layout, move `plan.md` to
